@@ -14,3 +14,9 @@ jobs:
       - run: npm run verify:puzzles
       - run: npm run build
       - run: npm audit --audit-level=moderate
+      - name: Install coverage tools
+        if: github.event_name == 'pull_request'
+        run: npm ci --prefix tools/coverage --ignore-scripts
+      - name: Measure authored app coverage
+        if: github.event_name == 'pull_request'
+        run: npm run --prefix tools/coverage coverage
