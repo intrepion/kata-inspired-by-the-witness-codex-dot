@@ -173,7 +173,8 @@ test("normal motion and recapture discard a held spike rather than replaying it 
 
 test("native event accessors can corroborate sustained mouse movement", () => {
   class Movement {
-    constructor(private readonly stamp: number) {}
+    private readonly stamp: number;
+    constructor(stamp: number) { this.stamp = stamp; }
     get movementX() {
       return 300;
     }
