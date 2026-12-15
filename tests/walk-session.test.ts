@@ -110,3 +110,13 @@ test("events while paused cannot replace or complete the suspended puzzle", () =
   assert.equal(resumed.capture, "free");
   assert.equal(transition(resumed, { type: "capture-requested" }), resumed);
 });
+
+test("stray keyboard and capture events leave a suspended walk unchanged", () => {
+  const paused = initialInteraction();
+  const path = [[0, 2]] as [number, number][];
+  assert.equal(transition(paused, { type: "trace", path }), paused);
+  assert.equal(transition(paused, { type: "reject" }), paused);
+  const active = transition(paused, { type: "resume" });
+  assert.equal(transition(active, { type: "resume" }), active);
+  assert.equal(transition(active, { type: "capture-denied" }), active);
+});
