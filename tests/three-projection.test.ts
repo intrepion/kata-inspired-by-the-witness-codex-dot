@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 // The bundled runtime is tested directly; Three.js types are not a runtime dependency.
 // @ts-ignore
 import { PerspectiveCamera, Vector3 } from '../src/vendor/three/three.module.min.js';
-import { setGardenCamera } from '../src/walk-three';
+import { setGardenCamera } from '../src/walk-three.js';
 import { panels } from '../src/walk-domain';
 test('Three camera aligns with panel and vertex projection at walking and tablet viewpoints', () => {
  const w=1100,h=640,f=Math.min(h*.86,w*.9);
@@ -22,7 +22,7 @@ test('Three camera aligns with panel and vertex projection at walking and tablet
 test('tablet visibility respects intervening solid geometry', async () => {
  // @ts-ignore Bundled runtime has no separate type package.
  const { Mesh, BoxGeometry, MeshBasicMaterial } = await import('../src/vendor/three/three.module.min.js');
- const { isPanelVisible } = await import('../src/walk-three');
+ const { isPanelVisible } = await import('../src/walk-three.js');
  const camera=new PerspectiveCamera();camera.position.set(0,1.65,8);camera.updateMatrixWorld();
  const wall=new Mesh(new BoxGeometry(4,4,.5),new MeshBasicMaterial());wall.position.set(0,1.65,4);wall.updateMatrixWorld();
  assert.equal(isPanelVisible(camera,{x:0,z:0},[wall]),false);
